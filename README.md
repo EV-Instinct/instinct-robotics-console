@@ -2,11 +2,23 @@
 
 # Instinct Robotics · 移动机器人控制台
 
-[运行离线演示](demo.mjs) · [状态诊断](src/studioLogic.ts) · [连接与角色判断](src/consoleAccess.ts) · [车端项目](https://github.com/EV-Instinct/rk3588-ros2-mobile-robot)
+[交互式诊断台](docs/index.html) · [命令行演示](demo.mjs) · [状态诊断](src/studioLogic.ts) · [连接与角色判断](src/consoleAccess.ts) · [车端项目](https://github.com/EV-Instinct/rk3588-ros2-mobile-robot)
 
 Windows 上位机将地图、雷达、设备健康状态和控制反馈放在同一界面。下面是 V3.1 本地工程保留的雷达工作台截图。仓库提供可独立运行的诊断逻辑和测试，未开放远程驾驶入口。
 
 ![控制台雷达工作台，显示局部扫描、速度估计和急停状态](assets/console.png)
+
+## 离线体验
+
+下载 [单文件演示](https://github.com/EV-Instinct/instinct-robotics-console/releases/download/v0.2.0/Instinct-Replay.html) 后双击即可打开，也可以克隆仓库，直接打开 `docs/index.html`。演示重用 [TypeScript 诊断函数](src/studioLogic.ts)，从合成房间逐角计算射线与墙、圆形反射物的交点，不请求网络、摄像头或实车权限。
+
+1. 打开「轮速缺失」，对比原始与融合里程计。
+2. 切换「雷达中断」，旧扫描随之清空。再切换「融合过期」，此时仍能看到扫描。
+3. 暂停并拖动 12 秒时间轴，或使用方向键逐帧观察。切换「设备离线」检查未知状态。
+
+[演示源码](demo/replay.js) · [页面结构](demo/layout.html) · [真实通信关系图](https://github.com/EV-Instinct/rk3588-ros2-mobile-robot/blob/main/assets/topology.png)
+
+Node.js 24 执行 `npm run build`，直接从 TypeScript 生成独立 HTML，页面使用原生 Canvas。实车产品使用 React 和 Qt，演示仅复用诊断逻辑。
 
 ## 从桌面到车端
 
@@ -49,7 +61,7 @@ npm test
 
 最后一次软件锁停复核中，`/cmd_vel` 只有一个发布节点，24 秒内采集的 41 帧均为零速。这项结果仅覆盖软件输出。失联后物理停车和落地行驶仍需独立验收。
 
-完整桌面程序、SSH 配置和车端服务未包含在本仓库。截图展示产品界面，离线演示输出到终端。
+完整桌面程序、SSH 配置和车端服务未包含在本仓库。截图展示产品界面，命令行演示输出到终端。
 
 ## V3.1 复查 · 2026-12-15
 

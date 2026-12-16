@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>Instinct Robotics · 离线诊断台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:#142d43;background:#edf3f8}
+header{background:#0c2033;color:white}header div,main{margin:auto;max-width:1160px;padding:20px 28px}
+header div,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header strong{letter-spacing:1px;font-size:18px}header span{font-size:13px;color:#62efd4}
+h1{font-size:29px;margin:12px 0 2px}p{margin:0 0 15px;color:#4c6275}h2{margin:0;font-size:17px}
+nav{justify-content:flex-start;margin:20px 0}button{font:inherit;font-weight:600;cursor:pointer;border:1px solid #bbccda;border-radius:8px;background:white;color:#254963;padding:8px 16px}button:hover{border-color:#138995}button[aria-pressed=true]{background:#075b60;color:white;border-color:#075b60}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}
+section,aside{background:white;border-radius:15px;border:1px solid #d6e2eb;overflow:hidden}
+.row{padding:16px 20px}canvas{width:100%;display:block;background:#0b2336}
+small{color:#536e84;font-size:13px}aside{padding:20px}aside b{display:block;font-size:21px;color:#095c62;margin:10px 0}
+aside p{font-size:14px;min-height:46px}table{font-size:14px;border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:11px 2px;border-bottom:1px solid #e1eaf1}th{color:#577288;font-weight:500}
+td{font-variant-numeric:tabular-nums}td:last-child,th:last-child{text-align:right}
+input{width:100%;accent-color:#0d7979}.bar{display:flex;gap:12px;align-items:center;padding:15px 20px}.bar button{white-space:nowrap}
+output{font:14px monospace;white-space:nowrap}.notes{margin-top:18px;padding:18px 20px}.notes p{margin:6px 0 0}
+@media(max-width:800px){.grid{grid-template-columns:1fr}main,header div{padding:14px}button{padding:7px 12px}h1{font-size:23px}header strong{font-size:16px}nav{gap:7px}.row{padding:14px}}
+</style></head>
+<body>
+<header><div><strong>◆　Instinct Robotics</strong><span>仅本地回放　/　无车辆连接</span></div></header>
+<main>
+<h1>传感器与定位诊断</h1>
+<p>切换故障场景，观察哪些数据还在更新。扫描图与时间轴为合成数据，页面不发送控制指令。</p>
+<nav aria-label="回放场景">
+<button data-scene="base">基准场景</button><button data-scene="wheel">轮速缺失</button>
+<button data-scene="laser">雷达中断</button><button data-scene="fusion">融合过期</button>
+<button data-scene="offline">设备离线</button>
+</nav>
+<div class="grid">
+<section>
+<div class="row"><h2>二维激光扫描</h2><small id="count"></small></div>
+<canvas width="1200" height="670" aria-label="模拟房间中的激光扫描，圆环间距一米"></canvas>
+<div class="bar"><button id="play">暂停</button><input type="range" min="0" max="119" value="0" aria-label="演示时间"><output></output></div>
+</section>
+<aside><h2>诊断结果</h2><b id="status" aria-live="polite"></b><p id="why"></p>
+<table><thead><tr><th>话题</th><th>模拟频率</th><th>样本年龄</th></tr></thead><tbody></tbody></table></aside>
+</div>
+<section class="notes"><h2>对照实验　/　实车台架记录</h2>
+<p>2026 年 12 月 12 日，12 秒窗口内，融合里程计有 360 帧，原始里程计为 0 帧。点击「轮速缺失」可看相似的合成场景。融合输出只能说明估计器在运行，不能据此判断车轮是否转动。</p></section>
+</main>
+<script>const names                         = {
+  "/scan": "激光雷达",
+  "/scan_filtered": "雷达滤波",
+  "/imu/data": "惯性测量",
+  "/odom_lidar": "激光里程计",
+  "/odom_fused": "融合里程计",
+  "/cmd_vel_nav": "导航指令",
+  "/cmd_vel_teleop": "手动指令",
+  "/cmd_vel": "护栏输出",
+};
+function diagnose(h                 , _sig          , waiting = false) {
+  const r = h?.readiness,
+    s = h?.sensors;
+  if (!h)
+    return [
+      "等待小车连接",
+      "请确认已连接小车热点。设备离线时，无法确认停车或任务状态。",
+    ];
+  if (!s?.chassis)
+    return waiting
+      ? [
+          "小车正在待机",
+          "底盘握手与传感器未启动。准备好现场条件后，可在功能中心启动基础服务。",
+        ]
+      : [
+          "底盘会话未连接",
+          "检查基础服务是否启动以及 /rt_chassis 是否上线。设备未启动时无数据属于预期情况。",
+        ];
+  if (!r) return ["等待车辆状态", "请等待控制台回读。"];
+  if (!r.single_guard)
+    return ["速度控制权异常", "安全护栏必须是 /cmd_vel 的唯一发布者。"];
+  if (!s.scan)
+    return ["激光雷达数据中断", "检查雷达驱动、设备连接和 /scan 数据。"];
+  if (s.real_odom === false) return ["融合定位暂不可用", "检查雷达与 IMU 融合数据。"];
+  if (!r.motion_commissioned)
+    return ["等待断联停车验收", "现场验收完成前，运动控制保持锁定。"];
+  if (h.estop_latched)
+    return [
+      "软件急停已锁定",
+      "启动服务不会自动解除急停。请在驾驶页核查解锁条件。",
+    ];
+  if (h.motion_safety === "obstacle_stop")
+    return ["安全护栏正在避障", "检查障碍物距离与规划路径，保持安全距离。"];
+  if (r.drive_blocker) return ["当前无法驾驶", r.drive_blocker];
+  if (h.system_mode === "nav2" && h.navigation_blocker)
+    return ["导航暂不可用", h.navigation_blocker];
+  return [
+    "当前未检测到驾驶阻断",
+    "请结合指令、护栏输出和融合定位数据判断车辆的实际运动。",
+  ];
+}
+
+// Mirror the server preconditions for display only. The vehicle still verifies a fresh stop.
+function modeBlocker(
+  _current                              ,
+  _locked         ,
+  _readiness                                     ,
+  _target                               = 'nav2',
+) {
+  if (!_readiness) return '等待车辆就绪状态'
+  if (_current !== 'idle' || !_locked) {
+    if (!_readiness.single_guard || !_readiness.motion_feedback) return '等待护栏与融合数据就绪'
+  }
+  return _target === 'idle' ? '' : _readiness.mapping_blocker ?? ''
+}
+const $ = selector => document.querySelector(selector);
+const canvas = $("canvas");
+const ctx = canvas.getContext("2d");
+const slider = $("input");
+let frame = 0, playing = true, scene = "wheel";
+const signals = [["/scan",10],["/imu/data",100],["/odom_lidar",10],["/odom_fused",30],["/odom",20]];
+
+function draw(live) {
+  ctx.fillStyle = "#0b2336";
+  ctx.fillRect(0,0,1200,670);
+  ctx.save();
+  ctx.translate(600,335);
+  ctx.strokeStyle = "#28475b";
+  ctx.lineWidth = 1.5;
+  for (let i=-600;i<=600;i+=50) {
+    ctx.beginPath();
+    ctx.moveTo(i,-335); ctx.lineTo(i,335);
+    ctx.moveTo(-600,i); ctx.lineTo(600,i); ctx.stroke();
+  }
+  ctx.strokeStyle = "#40708a";
+  ctx.setLineDash([7,8]);
+  for(let r=100;r<=500;r+=100) {
+    ctx.beginPath(); ctx.arc(0,0,r,0,2*Math.PI); ctx.stroke();
+  }
+  if (live) {
+    // Cast rays against a rectangular room and one moving circular reflector.
+    const cx = 175 + 56*Math.sin(frame*Math.PI/60), cy = -85;
+    for(let i=0;i<360;i++) {
+      const u = Math.cos(i*Math.PI/180), w = Math.sin(i*Math.PI/180);
+      const projection = u*cx + w*cy;
+      const delta = 48**2 - (cx*cx + cy*cy - projection**2);
+      const dist = Math.min(420/Math.abs(u),245/Math.abs(w),
+          delta>0 && projection>0 ? projection-Math.sqrt(delta) : Infinity);
+      ctx.fillStyle = dist<240 ? "#ffcd79" : "#5ef0d1";
+      ctx.beginPath();ctx.arc(u*dist,w*dist,3.8,0,Math.PI*2);ctx.fill();
+    }
+    ctx.fillStyle="#fff";ctx.beginPath();ctx.moveTo(0,-26);ctx.lineTo(18,18);
+    ctx.lineTo(0,10);ctx.lineTo(-18,18);ctx.fill();
+  } else {
+    ctx.fillStyle="#f4c57c";ctx.textAlign="center";ctx.font="32px sans-serif";
+    ctx.fillText("无有效扫描",0,8);
+  }
+  ctx.restore();
+}
+
+function render() {
+  const offline = scene==="offline";
+  const laser = !offline && scene!=="laser";
+  const fusion = laser && scene!=="fusion";
+  const h = offline ? undefined : {sensors:{chassis:true,scan:laser,real_odom:fusion},
+    readiness:{single_guard:true,motion_commissioned:true},estop_latched:true};
+  const [label,hint] = diagnose(h);
+  $("#status").textContent = scene==="wheel" ? "缺少编码器里程计" : label;
+  $("#why").textContent = scene==="wheel" ? "融合估计仍在更新，当前没有可用的原始轮速反馈。" : hint;
+  $("#count").textContent = laser ? "360 束　/　每圈 1 m" : "已清空过期画面";
+  const active = [laser,!offline,laser,fusion,!offline && scene!=="wheel"];
+  $("tbody").innerHTML = signals.map(([topic,hz],i)=>{
+    const age = active[i] ? (i*7+frame*3)%Math.ceil(1000/hz) : 1000+frame*100;
+    const missing = offline || (i===4 && scene==="wheel");
+    return "<tr><td>"+topic+"</td><td>"+(active[i]?hz+" Hz":"—")+"</td><td>"+
+      (missing?"无数据":age+" ms")+"</td></tr>";
+  }).join("");
+  slider.value=frame;
+  $("output").textContent=(frame/10).toFixed(1)+" s";
+  $("#play").textContent=playing?"暂停":"播放";
+  draw(laser);
+}
+
+function choose(value) {
+  scene=value;
+  document.querySelectorAll("[data-scene]").forEach(btn=>btn.setAttribute("aria-pressed",btn.dataset.scene===scene));
+  render();
+}
+document.querySelectorAll("[data-scene]").forEach(btn=>btn.onclick=()=>choose(btn.dataset.scene));
+$("#play").onclick=()=>{playing=!playing;render()};
+slider.oninput=()=>{playing=false;frame=Number(slider.value);render()};
+setInterval(()=>{if(playing && !document.hidden){frame=(frame+1)%120;render()}},100);
+choose(scene);
+</script></body></html>

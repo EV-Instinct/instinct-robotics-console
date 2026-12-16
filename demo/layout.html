@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>Instinct Robotics · 离线诊断台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:#142d43;background:#edf3f8}
+header{background:#0c2033;color:white}header div,main{margin:auto;max-width:1160px;padding:20px 28px}
+header div,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header strong{letter-spacing:1px;font-size:18px}header span{font-size:13px;color:#62efd4}
+h1{font-size:29px;margin:12px 0 2px}p{margin:0 0 15px;color:#4c6275}h2{margin:0;font-size:17px}
+nav{justify-content:flex-start;margin:20px 0}button{font:inherit;font-weight:600;cursor:pointer;border:1px solid #bbccda;border-radius:8px;background:white;color:#254963;padding:8px 16px}button:hover{border-color:#138995}button[aria-pressed=true]{background:#075b60;color:white;border-color:#075b60}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}
+section,aside{background:white;border-radius:15px;border:1px solid #d6e2eb;overflow:hidden}
+.row{padding:16px 20px}canvas{width:100%;display:block;background:#0b2336}
+small{color:#536e84;font-size:13px}aside{padding:20px}aside b{display:block;font-size:21px;color:#095c62;margin:10px 0}
+aside p{font-size:14px;min-height:46px}table{font-size:14px;border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:11px 2px;border-bottom:1px solid #e1eaf1}th{color:#577288;font-weight:500}
+td{font-variant-numeric:tabular-nums}td:last-child,th:last-child{text-align:right}
+input{width:100%;accent-color:#0d7979}.bar{display:flex;gap:12px;align-items:center;padding:15px 20px}.bar button{white-space:nowrap}
+output{font:14px monospace;white-space:nowrap}.notes{margin-top:18px;padding:18px 20px}.notes p{margin:6px 0 0}
+@media(max-width:800px){.grid{grid-template-columns:1fr}main,header div{padding:14px}button{padding:7px 12px}h1{font-size:23px}header strong{font-size:16px}nav{gap:7px}.row{padding:14px}}
+</style></head>
+<body>
+<header><div><strong>◆　Instinct Robotics</strong><span>仅本地回放　/　无车辆连接</span></div></header>
+<main>
+<h1>传感器与定位诊断</h1>
+<p>切换故障场景，观察哪些数据还在更新。扫描图与时间轴为合成数据，页面不发送控制指令。</p>
+<nav aria-label="回放场景">
+<button data-scene="base">基准场景</button><button data-scene="wheel">轮速缺失</button>
+<button data-scene="laser">雷达中断</button><button data-scene="fusion">融合过期</button>
+<button data-scene="offline">设备离线</button>
+</nav>
+<div class="grid">
+<section>
+<div class="row"><h2>二维激光扫描</h2><small id="count"></small></div>
+<canvas width="1200" height="670" aria-label="模拟房间中的激光扫描，圆环间距一米"></canvas>
+<div class="bar"><button id="play">暂停</button><input type="range" min="0" max="119" value="0" aria-label="演示时间"><output></output></div>
+</section>
+<aside><h2>诊断结果</h2><b id="status" aria-live="polite"></b><p id="why"></p>
+<table><thead><tr><th>话题</th><th>模拟频率</th><th>样本年龄</th></tr></thead><tbody></tbody></table></aside>
+</div>
+<section class="notes"><h2>对照实验　/　实车台架记录</h2>
+<p>2026 年 12 月 12 日，12 秒窗口内，融合里程计有 360 帧，原始里程计为 0 帧。点击「轮速缺失」可看相似的合成场景。融合输出只能说明估计器在运行，不能据此判断车轮是否转动。</p></section>
+</main>
+<script>/* APP */</script></body></html>

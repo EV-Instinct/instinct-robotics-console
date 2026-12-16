@@ -2,6 +2,12 @@
   "name": "instinct-console-diagnostics",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=24"},
-  "scripts": {"test": "node --test tests/*.test.mjs", "demo": "node demo.mjs"}
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "demo": "node demo.mjs",
+    "build": "node build-demo.mjs"
+  }
 }
