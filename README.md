@@ -2,7 +2,7 @@
 
 # Instinct Robotics · 移动机器人控制台
 
-[交互式诊断台](docs/index.html) · [命令行演示](demo.mjs) · [状态诊断](src/studioLogic.ts) · [连接与角色判断](src/consoleAccess.ts) · [车端项目](https://github.com/EV-Instinct/rk3588-ros2-mobile-robot)
+[打开在线诊断台](https://ev-instinct.github.io/instinct-robotics-console/) · [命令行演示](demo.mjs) · [状态诊断](src/studioLogic.ts) · [连接与角色判断](src/consoleAccess.ts) · [车端项目](https://github.com/EV-Instinct/rk3588-ros2-mobile-robot)
 
 Windows 上位机将地图、雷达、设备健康状态和控制反馈放在同一界面。下面是 V3.1 本地工程保留的雷达工作台截图。仓库提供可独立运行的诊断逻辑和测试，未开放远程驾驶入口。
 
@@ -10,7 +10,7 @@ Windows 上位机将地图、雷达、设备健康状态和控制反馈放在同
 
 ## 离线体验
 
-下载 [单文件演示](https://github.com/EV-Instinct/instinct-robotics-console/releases/download/v0.2.0/Instinct-Replay.html) 后双击即可打开，也可以克隆仓库，直接打开 `docs/index.html`。演示重用 [TypeScript 诊断函数](src/studioLogic.ts)，从合成房间逐角计算射线与墙、圆形反射物的交点，不请求网络、摄像头或实车权限。
+直接[在线体验](https://ev-instinct.github.io/instinct-robotics-console/)，或下载 [单文件演示](https://github.com/EV-Instinct/instinct-robotics-console/releases/download/v0.2.0/Instinct-Replay.html) 后双击即可打开，也可以克隆仓库，直接打开 `docs/index.html`。演示重用 [TypeScript 诊断函数](src/studioLogic.ts)，从合成房间逐角计算射线与墙、圆形反射物的交点，不请求网络、摄像头或实车权限。
 
 1. 打开「轮速缺失」，对比原始与融合里程计。
 2. 切换「雷达中断」，旧扫描随之清空。再切换「融合过期」，此时仍能看到扫描。
