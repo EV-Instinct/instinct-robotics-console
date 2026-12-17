@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 const read = name => readFileSync(new URL('../docs/robot/'+name,import.meta.url),'utf8')
 const rows = name => read(name+'.csv').trim().split(/\r?\n/).slice(1).map(line=>line.split(','))
-const data = JSON.parse(read('index.html').match(/const data=(.*), \$=id/)[1])
+const data = JSON.parse(read('data.js').trim().slice('const data='.length,-1))
 
 test('recordings: chronological masks and per-clip threshold counts',()=>{
   const clips = {}
@@ -34,4 +34,15 @@ test('case ids, evidence levels and snapshot counts',()=>{
   assert.deepEqual(['实测','离线','源码','复核中'].map(k=>data.cases.filter(r=>r[2]===k).length),[22,17,24,1])
   assert.equal(rows('changes').length,100)
   assert.equal(data.diff.filter(r=>r[5].includes('RF2O')).length,6)
+})
+
+test('trajectory and module links use the published evidence',()=>{
+  assert.deepEqual(rows('trajectory').map(row=>row.map(Number)),data.trajectory)
+  assert.equal(data.trajectory.length,20)
+  assert.equal(Math.max(...data.trajectory.map(r=>r[5])).toFixed(2),'27.93')
+  assert.equal(data.modules.length,8)
+  for (const [mod,,,,,,id] of data.modules) {
+    assert.ok(data.cases.some(row=>row[0]===id && row[1]===mod))
+  }
+  assert.equal(data.cases.every(row=>row.length===8 && row.every(Boolean)),true)
 })

@@ -1,20 +1,20 @@
-# Instinct Robotics · 移动机器人控制台
+[![Instinct Robotics · 控制台与配套合成轨迹](assets/header.svg)](https://ev-instinct.github.io/instinct-robotics-console/robot/#lab)
 
-我把地图、雷达、控制指令和底盘反馈放进同一个 Windows 工作台，方便定位问题出在哪一层。
+# Instinct Robotics 机器人控制台
 
-**[看实测曲线 ↗](https://ev-instinct.github.io/instinct-robotics-console/robot/#lab)**　·　[体验五种模拟状态](https://ev-instinct.github.io/instinct-robotics-console/)　·　[全部功能改进](https://ev-instinct.github.io/instinct-robotics-console/robot/#cases)
+[交互诊断台](https://ev-instinct.github.io/instinct-robotics-console/)　·　[台架采样](https://ev-instinct.github.io/instinct-robotics-console/robot/#lab)　·　[完整架构](https://ev-instinct.github.io/instinct-robotics-console/robot/#architecture)　·　[车端仓库](https://github.com/EV-Instinct/rk3588-ros2-mobile-robot)
 
-| 遇到的问题 | 我的判断与改法 | 验证结果 |
+我为 RK3588 小车开发了 Windows 桌面端，将遥控输入、底盘指令、里程计和传感器状态放在同一界面。诊断时可以沿数据来源逐层核对。
+
+| 场景 | 改动 | 结果 |
 |---|---|---|
-| [静止时雷达画面闪动](src/radarFilter.ts) | 我用 SVG 分层绘制，静止时匹配邻近点，移动时清除历史点。 | 两段静止录屏 **1,343 帧**，0 帧触发画面异常阈值 |
-| [松开摇杆后指令是否归零？](https://ev-instinct.github.io/instinct-robotics-console/robot/#R53) | 我修正松手消息格式，同步检查输入和最终指令。 | 架空点动采样 **15 组**，末 **13 组**均为零。未测物理停车时间 |
-| [断线后旧面板还可用吗？](https://ev-instinct.github.io/instinct-robotics-console/robot/#R55) | 我让面板跟随连接状态撤下和恢复。 | 浏览器模拟两类异常各 **5 轮**，期间 **0 次 POST** |
+| [雷达画面闪动](src/radarFilter.ts) | SVG 分层绘制，静止时匹配相邻帧，运动时清除历史点 | 两段静止录屏 **1,343 帧**，0 帧触发区域异常阈值 |
+| [输入与输出核对](docs/robot/pulse.csv) | 同步采集遥控和护栏指令 | 架空点动 **15 组**采样，末 **13 组**均归零。未测物理制动时间 |
+| [连接中断](src/studioLogic.ts) | 区分离线、缺少反馈与数据过期 | 浏览器模拟两类异常各 **5 轮**，期间 **0 次 POST** |
 
-![雷达工作台](assets/console.png)
+[![实车雷达工作台](assets/console.png)](https://ev-instinct.github.io/instinct-robotics-console/robot/#R61)
 
 ## 离线体验
-
-
 
 直接[在线体验](https://ev-instinct.github.io/instinct-robotics-console/)，或下载 [单文件演示](https://github.com/EV-Instinct/instinct-robotics-console/releases/download/v0.2.0/Instinct-Replay.html) 后双击即可打开，也可以克隆仓库，直接打开 `docs/index.html`。演示重用 [TypeScript 诊断函数](src/studioLogic.ts)，从合成房间逐角计算射线与墙、圆形反射物的交点，不请求网络、摄像头或实车权限。
 
@@ -49,9 +49,9 @@ npm run demo
 npm test
 ```
 
-[演示](demo.mjs)依次模拟未连接、底盘离线、雷达中断、等待停车验收和软件急停锁定。12 项测试中，8 项覆盖[状态切换](tests/studio.test.mjs)与[地址、健康结构及角色](tests/consoleAccess.test.mjs)。公开版默认地址已改为本机回环。
+[演示](demo.mjs)依次模拟未连接、底盘离线、雷达中断、等待停车验收和软件急停锁定。13 项测试中，8 项覆盖[状态切换](tests/studio.test.mjs)与[地址、健康结构及角色](tests/consoleAccess.test.mjs)。公开版默认地址已改为本机回环。
 
-## 台架案例 · 有融合位姿，车轮就一定转了吗？
+## 台架诊断 · 融合估计与原始反馈
 
 车轮架空。独立订阅话题，按同一 12 秒窗口核对数据源。
 
