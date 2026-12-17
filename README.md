@@ -1,18 +1,20 @@
-![Instinct Console](assets/header.svg)
-
 # Instinct Robotics · 移动机器人控制台
 
-**[实车数据与工程记录 ↗](https://ev-instinct.github.io/instinct-robotics-console/robot/#lab)**　·　[雷达显示算法](src/radarFilter.ts)　·　[逐帧数据](docs/robot/frames.csv)　·　[点动采样](docs/robot/pulse.csv)
+我把地图、雷达、控制指令和底盘反馈放进同一个 Windows 工作台，方便定位问题出在哪一层。
 
-[打开在线诊断台](https://ev-instinct.github.io/instinct-robotics-console/) · [命令行演示](demo.mjs) · [状态诊断](src/studioLogic.ts) · [连接与角色判断](src/consoleAccess.ts) · [车端项目](https://github.com/EV-Instinct/rk3588-ros2-mobile-robot)
+**[看实测曲线 ↗](https://ev-instinct.github.io/instinct-robotics-console/robot/#lab)**　·　[体验五种模拟状态](https://ev-instinct.github.io/instinct-robotics-console/)　·　[全部功能改进](https://ev-instinct.github.io/instinct-robotics-console/robot/#cases)
 
-交互项目页展示历史采样，在线诊断台使用合成场景。前者可以拖动查看 15 组点动指令，比较 3 段静止录像的阈值像素数。Node 24 下运行 `npm test` 可从 CSV 复算各段异常帧数，并检查雷达显示滤波的运动、跨会话与超时边界。
+| 遇到的问题 | 我的判断与改法 | 验证结果 |
+|---|---|---|
+| [静止时雷达画面闪动](src/radarFilter.ts) | 我用 SVG 分层绘制，静止时匹配邻近点，移动时清除历史点。 | 两段静止录屏 **1,343 帧**，0 帧触发画面异常阈值 |
+| [松开摇杆后指令是否归零？](https://ev-instinct.github.io/instinct-robotics-console/robot/#R53) | 我修正松手消息格式，同步检查输入和最终指令。 | 架空点动采样 **15 组**，末 **13 组**均为零。未测物理停车时间 |
+| [断线后旧面板还可用吗？](https://ev-instinct.github.io/instinct-robotics-console/robot/#R55) | 我让面板跟随连接状态撤下和恢复。 | 浏览器模拟两类异常各 **5 轮**，期间 **0 次 POST** |
 
-Windows 上位机将地图、雷达、设备健康状态和控制反馈放在同一界面。下面是 V3.1 本地工程保留的雷达工作台截图。仓库提供可独立运行的诊断逻辑和测试，未开放远程驾驶入口。
-
-![控制台雷达工作台，显示局部扫描、速度估计和急停状态](assets/console.png)
+![雷达工作台](assets/console.png)
 
 ## 离线体验
+
+
 
 直接[在线体验](https://ev-instinct.github.io/instinct-robotics-console/)，或下载 [单文件演示](https://github.com/EV-Instinct/instinct-robotics-console/releases/download/v0.2.0/Instinct-Replay.html) 后双击即可打开，也可以克隆仓库，直接打开 `docs/index.html`。演示重用 [TypeScript 诊断函数](src/studioLogic.ts)，从合成房间逐角计算射线与墙、圆形反射物的交点，不请求网络、摄像头或实车权限。
 
@@ -51,7 +53,7 @@ npm test
 
 ## 台架案例 · 有融合位姿，车轮就一定转了吗？
 
-2026-12-12，车轮架空。独立订阅话题，按同一 12 秒窗口核对数据源。
+车轮架空。独立订阅话题，按同一 12 秒窗口核对数据源。
 
 | 话题 | 帧数 | 可以说明什么 |
 |---|---:|---|
@@ -67,7 +69,7 @@ npm test
 
 完整桌面程序、SSH 配置和车端服务未包含在本仓库。截图展示产品界面，命令行演示输出到终端。
 
-## V3.1 复查 · 2026-12-15
+## 桌面联调
 
 - 桌面启动检查读取到 215 个雷达点。实车静态建图后另存地图并回读列表，也检查了已有地图续建。加载导航地图时仍观察到 odom 坐标，未据此认定定位完成。
 - 在浏览器侧分别模拟 5 轮帧读取中断和 5 轮浏览器离线。观察到控制面板撤下并恢复，期间没有 POST 请求。未切断实车网络或底盘电源。

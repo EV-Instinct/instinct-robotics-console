@@ -1,101 +1,101 @@
 ﻿版本,文件,状态,增加行,减少行,归类
-车端 11.28 → 11.29,config/instinct_nav2_params.yaml,改变,18,41,项目文件
-车端 11.28 → 11.29,config/instinct_nav_bt_1hz.xml,新增,37,0,项目文件
-车端 11.28 → 11.29,config/instinct_slam_toolbox.yaml,改变,37,9,项目文件
-车端 11.28 → 11.29,config/instinct_slam_toolbox_5cm.yaml,新增,89,0,项目文件
-车端 11.28 → 11.29,src/instinct_base_cpp/package.xml,新增,24,0,项目文件
-车端 11.28 → 11.29,src/instinct_base_cpp/src/instinct_odom_fusion_cpp.cpp,改变,12,3,项目文件
-车端 11.28 → 11.29,src/instinct_base_cpp/src/laser_scan_cleaner_cpp.cpp,改变,43,3,项目文件
-车端 11.28 → 11.29,src/instinct_nav_tools/instinct_nav_tools/auto_initialpose.py,新增,183,0,项目文件
-车端 11.28 → 11.29,src/instinct_nav_tools/instinct_nav_tools/smart_safety_guard.py,改变,22,3,项目文件
-车端 11.28 → 11.29,src/instinct_nav_tools/launch/instinct_base.launch.py,改变,3,0,项目文件
-车端 11.28 → 11.29,src/instinct_nav_tools/launch/instinct_nav2_only.launch.py,改变,3,3,项目文件
-车端 11.28 → 11.29,src/instinct_nav_tools/launch/instinct_slam_only.launch.py,改变,9,2,项目文件
-车端 11.28 → 11.29,src/instinct_nav_tools/package.xml,新增,24,0,项目文件
-车端 11.28 → 11.29,src/instinct_nav_tools/setup.py,新增,33,0,项目文件
-车端 11.28 → 11.29,src/instinct_web_bridge/instinct_web_bridge/app.py,改变,300,1,项目文件
-车端 11.28 → 11.29,src/instinct_web_bridge/instinct_web_bridge/mode_manager.py,改变,263,49,项目文件
-车端 11.28 → 11.29,src/instinct_web_bridge/instinct_web_bridge/ros_bridge.py,改变,156,4,项目文件
-车端 11.28 → 11.29,src/instinct_web_bridge/package.xml,新增,22,0,项目文件
-车端 11.28 → 11.29,src/instinct_web_bridge/setup.py,新增,24,0,项目文件
-车端 11.28 → 11.29,tests/run_all_verifications.py,新增,517,0,项目文件
-车端 11.29 → 12.10,config/instinct_nav2_params.yaml,改变,4,4,项目文件
-车端 11.29 → 12.10,src/instinct_base_cpp/src/instinct_odom_fusion_cpp.cpp,改变,148,21,项目文件
-车端 11.29 → 12.10,src/instinct_base_cpp/src/laser_scan_cleaner_cpp.cpp,改变,38,2,项目文件
-车端 11.29 → 12.10,src/instinct_nav_tools/instinct_nav_tools/smart_safety_guard.py,改变,81,30,项目文件
-车端 11.29 → 12.10,src/instinct_nav_tools/launch/instinct_base.launch.py,改变,41,0,项目文件
-车端 11.29 → 12.10,src/instinct_nav_tools/launch/instinct_explore.launch.py,新增,52,0,项目文件
-车端 11.29 → 12.10,src/instinct_nav_tools/launch/instinct_slam_only.launch.py,改变,0,18,项目文件
-车端 11.29 → 12.10,src/instinct_web_bridge/instinct_web_bridge/ai_copilot.py,新增,287,0,项目文件
-车端 11.29 → 12.10,src/instinct_web_bridge/instinct_web_bridge/app.py,改变,436,13,项目文件
-车端 11.29 → 12.10,src/instinct_web_bridge/instinct_web_bridge/console_access.py,新增,153,0,项目文件
-车端 11.29 → 12.10,src/instinct_web_bridge/instinct_web_bridge/explore.py,新增,357,0,项目文件
-车端 11.29 → 12.10,src/instinct_web_bridge/instinct_web_bridge/main.py,改变,21,4,项目文件
-车端 11.29 → 12.10,src/instinct_web_bridge/instinct_web_bridge/mode_manager.py,改变,112,73,项目文件
-车端 11.29 → 12.10,src/instinct_web_bridge/instinct_web_bridge/models.py,改变,9,0,项目文件
-车端 11.29 → 12.10,src/instinct_web_bridge/instinct_web_bridge/ops_agent.py,新增,602,0,项目文件
-车端 11.29 → 12.10,src/instinct_web_bridge/instinct_web_bridge/ros_bridge.py,改变,440,93,项目文件
-车端 11.29 → 12.10,src/instinct_web_bridge/instinct_web_bridge/runtime_console.py,新增,977,0,项目文件
-车端 11.29 → 12.10,src/instinct_web_bridge/instinct_web_bridge/service_orchestrator.py,新增,827,0,项目文件
-车端 11.29 → 12.10,src/instinct_web_bridge/instinct_web_bridge/wifi_manager.py,新增,270,0,项目文件
-车端 11.29 → 12.10,src/rf2o_laser_odometry/include/rf2o_laser_odometry/CLaserOdometry2D.hpp,新增,176,0,第三方 RF2O
-车端 11.29 → 12.10,src/rf2o_laser_odometry/include/rf2o_laser_odometry/CLaserOdometry2DNode.hpp,新增,49,0,第三方 RF2O
-车端 11.29 → 12.10,src/rf2o_laser_odometry/launch/rf2o_laser_odometry.launch.py,新增,33,0,第三方 RF2O
-车端 11.29 → 12.10,src/rf2o_laser_odometry/package.xml,新增,40,0,第三方 RF2O
-车端 11.29 → 12.10,src/rf2o_laser_odometry/src/CLaserOdometry2D.cpp,新增,1009,0,第三方 RF2O
-车端 11.29 → 12.10,src/rf2o_laser_odometry/src/CLaserOdometry2DNode.cpp,新增,276,0,第三方 RF2O
-车端 11.29 → 12.10,tests/run_all_verifications.py,改变,8,1,项目文件
-界面 11.29 → 12.09,App.tsx,改变,678,371,项目文件
-界面 11.29 → 12.09,api.ts,改变,158,59,项目文件
-界面 11.29 → 12.09,components/DiagnosticsModal.tsx,移出,0,293,项目文件
-界面 11.29 → 12.09,components/MapCanvas.tsx,改变,649,317,项目文件
-界面 11.29 → 12.09,components/NavRail.tsx,新增,102,0,项目文件
-界面 11.29 → 12.09,components/PlyViewer3D.tsx,新增,255,0,项目文件
-界面 11.29 → 12.09,components/Sidebar.tsx,移出,0,626,项目文件
-界面 11.29 → 12.09,components/TopBar.tsx,改变,245,347,项目文件
-界面 11.29 → 12.09,components/VoicePanel.tsx,新增,292,0,项目文件
-界面 11.29 → 12.09,components/WaypointModal.tsx,改变,36,41,项目文件
-界面 11.29 → 12.09,featureFlags.ts,新增,23,0,项目文件
-界面 11.29 → 12.09,features/hardware/HardwareView.tsx,新增,249,0,项目文件
-界面 11.29 → 12.09,features/overview/OverviewView.tsx,新增,314,0,项目文件
-界面 11.29 → 12.09,features/workflow/WorkflowView.tsx,新增,244,0,项目文件
-界面 11.29 → 12.09,features/xray/DynamicXRayView.tsx,新增,341,0,项目文件
-界面 11.29 → 12.09,index.css,改变,10,7,项目文件
-界面 11.29 → 12.09,main.tsx,改变,13,1,项目文件
-界面 11.29 → 12.09,shared/store/useConsoleStore.ts,新增,62,0,项目文件
-界面 11.29 → 12.09,shared/ui/StatusBadge.tsx,新增,41,0,项目文件
-界面 11.29 → 12.09,types.ts,改变,255,21,项目文件
-界面 11.29 → 12.09,utils/diagnosticsAnalyzer.ts,新增,483,0,项目文件
-界面 11.29 → 12.09,views/DiagnosticsView.tsx,新增,280,0,项目文件
-界面 11.29 → 12.09,views/MapLibraryView.tsx,新增,216,0,项目文件
-界面 11.29 → 12.09,views/MissionView.tsx,新增,746,0,项目文件
-界面 11.29 → 12.09,views/TelemetryView.tsx,新增,301,0,项目文件
-界面 11.29 → 12.09,views/XRayView.tsx,新增,398,0,项目文件
-界面 11.29 → 12.09,voiceApi.ts,新增,156,0,项目文件
-界面 12.09 → 本地 src,App.tsx,改变,395,92,项目文件
-界面 12.09 → 本地 src,LogReader.tsx,新增,119,0,项目文件
-界面 12.09 → 本地 src,Measurements.tsx,新增,113,0,项目文件
-界面 12.09 → 本地 src,Studio.tsx,新增,1276,0,项目文件
-界面 12.09 → 本地 src,api.ts,改变,178,5,项目文件
-界面 12.09 → 本地 src,components/MapCanvas.tsx,改变,33,34,项目文件
-界面 12.09 → 本地 src,components/NavRail.tsx,改变,15,7,项目文件
-界面 12.09 → 本地 src,components/OpsAgentPanel.tsx,新增,331,0,项目文件
-界面 12.09 → 本地 src,components/TopBar.tsx,改变,208,45,项目文件
-界面 12.09 → 本地 src,components/VoicePanel.tsx,改变,78,127,项目文件
-界面 12.09 → 本地 src,components/WifiManagerModal.tsx,新增,421,0,项目文件
-界面 12.09 → 本地 src,components/voice.css,新增,22,0,项目文件
-界面 12.09 → 本地 src,consoleAccess.ts,新增,87,0,项目文件
-界面 12.09 → 本地 src,index.css,改变,1,1,项目文件
-界面 12.09 → 本地 src,main.tsx,改变,7,4,项目文件
-界面 12.09 → 本地 src,manualControl.ts,新增,29,0,项目文件
-界面 12.09 → 本地 src,shared/store/useConsoleStore.ts,改变,77,13,项目文件
-界面 12.09 → 本地 src,shared/ui/ErrorBoundary.tsx,新增,35,0,项目文件
-界面 12.09 → 本地 src,studio.css,新增,820,0,项目文件
-界面 12.09 → 本地 src,studioLogic.ts,新增,73,0,项目文件
-界面 12.09 → 本地 src,types.ts,改变,289,1,项目文件
-界面 12.09 → 本地 src,utils/diagnosticsAnalyzer.ts,改变,35,16,项目文件
-界面 12.09 → 本地 src,views/MapLibraryView.tsx,改变,53,6,项目文件
-界面 12.09 → 本地 src,views/MissionView.tsx,改变,519,226,项目文件
-界面 12.09 → 本地 src,views/RuntimeConsoleView.tsx,新增,1375,0,项目文件
-界面 12.09 → 本地 src,views/TelemetryView.tsx,改变,8,6,项目文件
-界面 12.09 → 本地 src,voiceApi.ts,改变,6,1,项目文件
+车端 · 基线到首份整包,config/instinct_nav2_params.yaml,改变,18,41,项目文件
+车端 · 基线到首份整包,config/instinct_nav_bt_1hz.xml,新增,37,0,项目文件
+车端 · 基线到首份整包,config/instinct_slam_toolbox.yaml,改变,37,9,项目文件
+车端 · 基线到首份整包,config/instinct_slam_toolbox_5cm.yaml,新增,89,0,项目文件
+车端 · 基线到首份整包,src/instinct_base_cpp/package.xml,新增,24,0,项目文件
+车端 · 基线到首份整包,src/instinct_base_cpp/src/instinct_odom_fusion_cpp.cpp,改变,12,3,项目文件
+车端 · 基线到首份整包,src/instinct_base_cpp/src/laser_scan_cleaner_cpp.cpp,改变,43,3,项目文件
+车端 · 基线到首份整包,src/instinct_nav_tools/instinct_nav_tools/auto_initialpose.py,新增,183,0,项目文件
+车端 · 基线到首份整包,src/instinct_nav_tools/instinct_nav_tools/smart_safety_guard.py,改变,22,3,项目文件
+车端 · 基线到首份整包,src/instinct_nav_tools/launch/instinct_base.launch.py,改变,3,0,项目文件
+车端 · 基线到首份整包,src/instinct_nav_tools/launch/instinct_nav2_only.launch.py,改变,3,3,项目文件
+车端 · 基线到首份整包,src/instinct_nav_tools/launch/instinct_slam_only.launch.py,改变,9,2,项目文件
+车端 · 基线到首份整包,src/instinct_nav_tools/package.xml,新增,24,0,项目文件
+车端 · 基线到首份整包,src/instinct_nav_tools/setup.py,新增,33,0,项目文件
+车端 · 基线到首份整包,src/instinct_web_bridge/instinct_web_bridge/app.py,改变,300,1,项目文件
+车端 · 基线到首份整包,src/instinct_web_bridge/instinct_web_bridge/mode_manager.py,改变,263,49,项目文件
+车端 · 基线到首份整包,src/instinct_web_bridge/instinct_web_bridge/ros_bridge.py,改变,156,4,项目文件
+车端 · 基线到首份整包,src/instinct_web_bridge/package.xml,新增,22,0,项目文件
+车端 · 基线到首份整包,src/instinct_web_bridge/setup.py,新增,24,0,项目文件
+车端 · 基线到首份整包,tests/run_all_verifications.py,新增,517,0,项目文件
+车端 · 两份整包,config/instinct_nav2_params.yaml,改变,4,4,项目文件
+车端 · 两份整包,src/instinct_base_cpp/src/instinct_odom_fusion_cpp.cpp,改变,148,21,项目文件
+车端 · 两份整包,src/instinct_base_cpp/src/laser_scan_cleaner_cpp.cpp,改变,38,2,项目文件
+车端 · 两份整包,src/instinct_nav_tools/instinct_nav_tools/smart_safety_guard.py,改变,81,30,项目文件
+车端 · 两份整包,src/instinct_nav_tools/launch/instinct_base.launch.py,改变,41,0,项目文件
+车端 · 两份整包,src/instinct_nav_tools/launch/instinct_explore.launch.py,新增,52,0,项目文件
+车端 · 两份整包,src/instinct_nav_tools/launch/instinct_slam_only.launch.py,改变,0,18,项目文件
+车端 · 两份整包,src/instinct_web_bridge/instinct_web_bridge/ai_copilot.py,新增,287,0,项目文件
+车端 · 两份整包,src/instinct_web_bridge/instinct_web_bridge/app.py,改变,436,13,项目文件
+车端 · 两份整包,src/instinct_web_bridge/instinct_web_bridge/console_access.py,新增,153,0,项目文件
+车端 · 两份整包,src/instinct_web_bridge/instinct_web_bridge/explore.py,新增,357,0,项目文件
+车端 · 两份整包,src/instinct_web_bridge/instinct_web_bridge/main.py,改变,21,4,项目文件
+车端 · 两份整包,src/instinct_web_bridge/instinct_web_bridge/mode_manager.py,改变,112,73,项目文件
+车端 · 两份整包,src/instinct_web_bridge/instinct_web_bridge/models.py,改变,9,0,项目文件
+车端 · 两份整包,src/instinct_web_bridge/instinct_web_bridge/ops_agent.py,新增,602,0,项目文件
+车端 · 两份整包,src/instinct_web_bridge/instinct_web_bridge/ros_bridge.py,改变,440,93,项目文件
+车端 · 两份整包,src/instinct_web_bridge/instinct_web_bridge/runtime_console.py,新增,977,0,项目文件
+车端 · 两份整包,src/instinct_web_bridge/instinct_web_bridge/service_orchestrator.py,新增,827,0,项目文件
+车端 · 两份整包,src/instinct_web_bridge/instinct_web_bridge/wifi_manager.py,新增,270,0,项目文件
+车端 · 两份整包,src/rf2o_laser_odometry/include/rf2o_laser_odometry/CLaserOdometry2D.hpp,新增,176,0,第三方 RF2O
+车端 · 两份整包,src/rf2o_laser_odometry/include/rf2o_laser_odometry/CLaserOdometry2DNode.hpp,新增,49,0,第三方 RF2O
+车端 · 两份整包,src/rf2o_laser_odometry/launch/rf2o_laser_odometry.launch.py,新增,33,0,第三方 RF2O
+车端 · 两份整包,src/rf2o_laser_odometry/package.xml,新增,40,0,第三方 RF2O
+车端 · 两份整包,src/rf2o_laser_odometry/src/CLaserOdometry2D.cpp,新增,1009,0,第三方 RF2O
+车端 · 两份整包,src/rf2o_laser_odometry/src/CLaserOdometry2DNode.cpp,新增,276,0,第三方 RF2O
+车端 · 两份整包,tests/run_all_verifications.py,改变,8,1,项目文件
+控制台 · 初版到中间版,App.tsx,改变,678,371,项目文件
+控制台 · 初版到中间版,api.ts,改变,158,59,项目文件
+控制台 · 初版到中间版,components/DiagnosticsModal.tsx,移出,0,293,项目文件
+控制台 · 初版到中间版,components/MapCanvas.tsx,改变,649,317,项目文件
+控制台 · 初版到中间版,components/NavRail.tsx,新增,102,0,项目文件
+控制台 · 初版到中间版,components/PlyViewer3D.tsx,新增,255,0,项目文件
+控制台 · 初版到中间版,components/Sidebar.tsx,移出,0,626,项目文件
+控制台 · 初版到中间版,components/TopBar.tsx,改变,245,347,项目文件
+控制台 · 初版到中间版,components/VoicePanel.tsx,新增,292,0,项目文件
+控制台 · 初版到中间版,components/WaypointModal.tsx,改变,36,41,项目文件
+控制台 · 初版到中间版,featureFlags.ts,新增,23,0,项目文件
+控制台 · 初版到中间版,features/hardware/HardwareView.tsx,新增,249,0,项目文件
+控制台 · 初版到中间版,features/overview/OverviewView.tsx,新增,314,0,项目文件
+控制台 · 初版到中间版,features/workflow/WorkflowView.tsx,新增,244,0,项目文件
+控制台 · 初版到中间版,features/xray/DynamicXRayView.tsx,新增,341,0,项目文件
+控制台 · 初版到中间版,index.css,改变,10,7,项目文件
+控制台 · 初版到中间版,main.tsx,改变,13,1,项目文件
+控制台 · 初版到中间版,shared/store/useConsoleStore.ts,新增,62,0,项目文件
+控制台 · 初版到中间版,shared/ui/StatusBadge.tsx,新增,41,0,项目文件
+控制台 · 初版到中间版,types.ts,改变,255,21,项目文件
+控制台 · 初版到中间版,utils/diagnosticsAnalyzer.ts,新增,483,0,项目文件
+控制台 · 初版到中间版,views/DiagnosticsView.tsx,新增,280,0,项目文件
+控制台 · 初版到中间版,views/MapLibraryView.tsx,新增,216,0,项目文件
+控制台 · 初版到中间版,views/MissionView.tsx,新增,746,0,项目文件
+控制台 · 初版到中间版,views/TelemetryView.tsx,新增,301,0,项目文件
+控制台 · 初版到中间版,views/XRayView.tsx,新增,398,0,项目文件
+控制台 · 初版到中间版,voiceApi.ts,新增,156,0,项目文件
+控制台 · 中间版到本地版,App.tsx,改变,395,92,项目文件
+控制台 · 中间版到本地版,LogReader.tsx,新增,119,0,项目文件
+控制台 · 中间版到本地版,Measurements.tsx,新增,113,0,项目文件
+控制台 · 中间版到本地版,Studio.tsx,新增,1276,0,项目文件
+控制台 · 中间版到本地版,api.ts,改变,178,5,项目文件
+控制台 · 中间版到本地版,components/MapCanvas.tsx,改变,33,34,项目文件
+控制台 · 中间版到本地版,components/NavRail.tsx,改变,15,7,项目文件
+控制台 · 中间版到本地版,components/OpsAgentPanel.tsx,新增,331,0,项目文件
+控制台 · 中间版到本地版,components/TopBar.tsx,改变,208,45,项目文件
+控制台 · 中间版到本地版,components/VoicePanel.tsx,改变,78,127,项目文件
+控制台 · 中间版到本地版,components/WifiManagerModal.tsx,新增,421,0,项目文件
+控制台 · 中间版到本地版,components/voice.css,新增,22,0,项目文件
+控制台 · 中间版到本地版,consoleAccess.ts,新增,87,0,项目文件
+控制台 · 中间版到本地版,index.css,改变,1,1,项目文件
+控制台 · 中间版到本地版,main.tsx,改变,7,4,项目文件
+控制台 · 中间版到本地版,manualControl.ts,新增,29,0,项目文件
+控制台 · 中间版到本地版,shared/store/useConsoleStore.ts,改变,77,13,项目文件
+控制台 · 中间版到本地版,shared/ui/ErrorBoundary.tsx,新增,35,0,项目文件
+控制台 · 中间版到本地版,studio.css,新增,820,0,项目文件
+控制台 · 中间版到本地版,studioLogic.ts,新增,73,0,项目文件
+控制台 · 中间版到本地版,types.ts,改变,289,1,项目文件
+控制台 · 中间版到本地版,utils/diagnosticsAnalyzer.ts,改变,35,16,项目文件
+控制台 · 中间版到本地版,views/MapLibraryView.tsx,改变,53,6,项目文件
+控制台 · 中间版到本地版,views/MissionView.tsx,改变,519,226,项目文件
+控制台 · 中间版到本地版,views/RuntimeConsoleView.tsx,新增,1375,0,项目文件
+控制台 · 中间版到本地版,views/TelemetryView.tsx,改变,8,6,项目文件
+控制台 · 中间版到本地版,voiceApi.ts,改变,6,1,项目文件
