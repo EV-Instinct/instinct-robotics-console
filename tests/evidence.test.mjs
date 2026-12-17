@@ -30,8 +30,8 @@ test('paired command samples, not wheel measurements',()=>{
   assert.ok(p.slice(2).every(r=>!r[1]&&!r[2]))
 })
 test('case ids, evidence levels and snapshot counts',()=>{
-  assert.equal(new Set(data.cases.map(r=>r[0])).size,56)
-  assert.deepEqual(['实测','离线','源码','复核中'].map(k=>data.cases.filter(r=>r[3]===k).length),[22,17,16,1])
+  assert.equal(new Set(data.cases.map(r=>r[0])).size,64)
+  assert.deepEqual(['实测','离线','源码','复核中'].map(k=>data.cases.filter(r=>r[3]===k).length),[22,17,24,1])
   assert.equal(rows('changes').length,100)
   assert.equal(data.diff.filter(r=>r[5].includes('RF2O')).length,6)
 })
