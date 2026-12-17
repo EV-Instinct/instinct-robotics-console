@@ -2,7 +2,11 @@
 
 # Instinct Robotics · 移动机器人控制台
 
+**[实车数据与工程记录 ↗](https://ev-instinct.github.io/instinct-robotics-console/robot/#lab)**　·　[雷达显示算法](src/radarFilter.ts)　·　[逐帧数据](docs/robot/frames.csv)　·　[点动采样](docs/robot/pulse.csv)
+
 [打开在线诊断台](https://ev-instinct.github.io/instinct-robotics-console/) · [命令行演示](demo.mjs) · [状态诊断](src/studioLogic.ts) · [连接与角色判断](src/consoleAccess.ts) · [车端项目](https://github.com/EV-Instinct/rk3588-ros2-mobile-robot)
+
+交互项目页展示历史采样，在线诊断台使用合成场景。前者可以拖动查看 15 组点动指令，比较 3 段静止录像的阈值像素数。Node 24 下运行 `npm test` 可从 CSV 复算各段异常帧数，并检查雷达显示滤波的运动、跨会话与超时边界。
 
 Windows 上位机将地图、雷达、设备健康状态和控制反馈放在同一界面。下面是 V3.1 本地工程保留的雷达工作台截图。仓库提供可独立运行的诊断逻辑和测试，未开放远程驾驶入口。
 
@@ -43,7 +47,7 @@ npm run demo
 npm test
 ```
 
-[演示](demo.mjs)依次模拟未连接、底盘离线、雷达中断、等待停车验收和软件急停锁定。8 项测试覆盖[状态切换](tests/studio.test.mjs)与[地址、健康结构及角色](tests/consoleAccess.test.mjs)。公开版默认地址已改为本机回环。
+[演示](demo.mjs)依次模拟未连接、底盘离线、雷达中断、等待停车验收和软件急停锁定。12 项测试中，8 项覆盖[状态切换](tests/studio.test.mjs)与[地址、健康结构及角色](tests/consoleAccess.test.mjs)。公开版默认地址已改为本机回环。
 
 ## 台架案例 · 有融合位姿，车轮就一定转了吗？
 
